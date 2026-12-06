@@ -240,8 +240,12 @@ def parse_dot(text: str) -> tuple[set[str], set[tuple[str, str]]]:
     for src, dst in raw_edges:
         if src not in labels or dst not in labels:
             raise ValueError(f"edge references undeclared node: {src} -> {dst}")
+        # CMake 4.x adds synthetic nodes such as "@cmake_cxx_std" for compile
+        # features; they are not project targets, so no rule applies to them.
+        if labels[src].startswith("@") or labels[dst].startswith("@"):
+            continue
         edges.add((labels[src], labels[dst]))
-    return set(labels.values()), edges
+    return {name for name in labels.values() if not name.startswith("@")}, edges
 
 
 def allowed_dependencies(target: str) -> tuple[bool, frozenset[str] | None]:

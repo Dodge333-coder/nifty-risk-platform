@@ -18,8 +18,8 @@ jobs:
     name: Secret scan & repo hygiene
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - name: Secret scan (whole repository)
@@ -34,8 +34,8 @@ jobs:
     env:
       CMAKE_BUILD_PARALLEL_LEVEL: 4
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
       - uses: ilammy/msvc-dev-cmd@v1
