@@ -1,0 +1,28 @@
+# C++ formatting policy (TPLAT-005; build-and-reproducibility.md section 5.3).
+#
+# Enforced offline by scripts/check_repo_hygiene.py (clang-format --dry-run
+# --Werror). Keys after IncludeBlocks match the existing repository style.
+---
+Language: Cpp
+BasedOnStyle: LLVM
+Standard: c++20
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ColumnLimit: 100
+UseCRLF: false
+DeriveLineEnding: false
+IncludeBlocks: Regroup
+IncludeCategories:
+  - Regex: '^<trading_platform/'
+    Priority: 1
+  - Regex: '^<[a-z_]+>$'
+    Priority: 2
+  - Regex: '.*'
+    Priority: 3
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterFunction: true
+PointerAlignment: Left
+SpacesBeforeTrailingComments: 2
+...

@@ -1,0 +1,55 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.key
+*.pem
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+
+# Data and runtime output (never committed)
+data/
+state/
+logs/
+runtime/
+quarantine/
+*.log
+*.dmp
+*.csv
+*.parquet
+*.parquet.tmp
+*.sqlite
+*.db
+*.jsonl
+*.bin
+
+# Build and IDE output
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+CMakeUserPresets.json
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.vcxproj.user
+
+# Language/tool caches
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

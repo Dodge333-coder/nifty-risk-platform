@@ -1,0 +1,34 @@
+# Secrets and local environment
+.env
+.env.*
+secrets/
+credentials/
+*.key
+*.pem
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+
+# Runtime output (logs are written outside both repositories; ADR-0005 H10)
+logs/
+*.log
+*.dmp
+
+# Build and IDE output
+build/
+out/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+CMakeUserPresets.json
+.vs/
+.vscode/
+.idea/
+*.user
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,50 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local runtime and operational output
+data/
+state/
+logs/
+runtime/
+quarantine/
+*.log
+*.parquet
+*.parquet.tmp
+*.csv
+*.sqlite
+*.db
+
+# Build and IDE output
+build/
+out/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+CMakeUserPresets.json
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.vcxproj.user
+
+# Language/tool caches
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
