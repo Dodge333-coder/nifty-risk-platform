@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/>
+    </marker>
+    <style>
+      .t  { font-size: 14px; font-weight: 600; fill: #0f172a; }
+      .s  { font-size: 11.5px; fill: #64748b; }
+      .lane { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; }
+      .lbl { font-size: 11px; fill: #334155; }
+      .chk { font-size: 12px; fill: #334155; }
+      .a  { stroke: #475569; stroke-width: 1.6; fill: none; marker-end: url(#arr); }
+      .ad { stroke: #94a3b8; stroke-width: 1.4; fill: none; stroke-dasharray: 5 4; marker-end: url(#arr); }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="638" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="40" y="44" font-size="20" font-weight="700" fill="#0f172a">Risk-first trading platform: the order path</text>
+  <text x="40" y="66" font-size="13" fill="#64748b">Every order crosses the independent RMS and is journaled before it can leave the process. Any uncertainty fails closed.</text>
+
+  <!-- lanes -->
+  <rect x="30" y="88" width="300" height="385" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="48" y="108" class="lane" fill="#1d4ed8">DATA PLANE</text>
+  <rect x="360" y="88" width="440" height="385" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+  <text x="378" y="108" class="lane" fill="#c2410c">ORDER / CONTROL PLANE</text>
+  <rect x="830" y="88" width="340" height="385" rx="10" fill="#f0fdf4" stroke="#bbf7d0"/>
+  <text x="848" y="108" class="lane" fill="#15803d">EXECUTION</text>
+  <rect x="30" y="495" width="1140" height="125" rx="10" fill="#f5f3ff" stroke="#ddd6fe"/>
+  <text x="48" y="613" class="lane" fill="#6d28d9">AUDIT · RECONCILIATION · SURVEILLANCE</text>
+
+  <!-- data plane -->
+  <g>
+    <rect x="55" y="125" width="250" height="58" rx="8" fill="#fff" stroke="#93c5fd"/>
+    <text x="70" y="149" class="t">Market data feeds</text>
+    <text x="70" y="168" class="s">Dhan binary · XTS Socket.IO · replay</text>
+    <rect x="55" y="215" width="250" height="58" rx="8" fill="#fff" stroke="#93c5fd"/>
+    <text x="70" y="239" class="t">Dual-feed merge</text>
+    <text x="70" y="258" class="s">freshest valid price · staleness flags</text>
+    <rect x="55" y="305" width="250" height="58" rx="8" fill="#fff" stroke="#93c5fd"/>
+    <text x="70" y="329" class="t">MarketState</text>
+    <text x="70" y="348" class="s">immutable snapshot per instrument</text>
+    <rect x="55" y="395" width="250" height="58" rx="8" fill="#fff" stroke="#93c5fd"/>
+    <text x="70" y="419" class="t">Strategy engine</text>
+    <text x="70" y="438" class="s">deterministic · cannot link an adapter</text>
+    <path class="a" d="M180,183 V213"/>
+    <path class="a" d="M180,273 V303"/>
+    <path class="a" d="M180,363 V393"/>
+  </g>
+
+  <!-- control plane -->
+  <g>
+    <rect x="385" y="125" width="185" height="58" rx="8" fill="#fff" stroke="#fdba74"/>
+    <text x="400" y="149" class="t">Operator console</text>
+    <text x="400" y="168" class="s">halt · enable · mode</text>
+    <rect x="590" y="125" width="185" height="58" rx="8" fill="#fff" stroke="#fdba74"/>
+    <text x="605" y="149" class="t">Kill switch</text>
+    <text x="605" y="168" class="s">latch · cancels working orders</text>
+    <rect x="385" y="215" width="390" height="58" rx="8" fill="#fff" stroke="#fdba74"/>
+    <text x="400" y="239" class="t">Trading state machine</text>
+    <text x="400" y="258" class="s">SIMULATION · REPLAY · PAPER · SHADOW · LIMITED_LIVE · LIVE</text>
+    <path class="a" d="M477,183 V213"/>
+    <path class="a" d="M682,183 V213"/>
+    <path class="a" d="M580,273 V303"/>
+
+    <rect x="385" y="305" width="390" height="148" rx="10" fill="#fff" stroke="#ea580c" stroke-width="2.2"/>
+    <text x="402" y="332" font-size="16" font-weight="700" fill="#9a3412">Independent RMS</text>
+    <text x="402" y="351" class="s">19 invariants · deterministic · fail closed · versioned config</text>
+    <line x1="402" y1="362" x2="758" y2="362" stroke="#fed7aa"/>
+    <text x="402" y="382" class="chk">1. state · kill switch · audit · time</text>
+    <text x="402" y="404" class="chk">2. execution health</text>
+    <text x="402" y="426" class="chk">3. allow-lists · duplicates</text>
+    <text x="598" y="382" class="chk">4. freshness · price band</text>
+    <text x="598" y="404" class="chk">5. size · notional · rate</text>
+    <text x="598" y="426" class="chk">6. position · loss · margin</text>
+  </g>
+
+  <!-- data -> RMS -->
+  <path class="a" d="M305,334 H383"/>
+  <text x="314" y="326" class="lbl">reference</text>
+  <path class="a" d="M305,424 H383"/>
+  <text x="310" y="416" class="lbl">OrderIntent</text>
+
+  <!-- execution -->
+  <g>
+    <rect x="855" y="125" width="290" height="58" rx="8" fill="#fff" stroke="#86efac" stroke-dasharray="5 4"/>
+    <text x="870" y="149" class="t">Broker API (external)</text>
+    <text x="870" y="168" class="s">responses untrusted · TLS 1.2+ · no retry</text>
+    <rect x="855" y="215" width="290" height="58" rx="8" fill="#fff" stroke="#86efac"/>
+    <text x="870" y="239" class="t">Session gateway</text>
+    <text x="870" y="258" class="s">one login · pacing · shared cache · audit</text>
+    <rect x="855" y="305" width="290" height="58" rx="8" fill="#fff" stroke="#86efac"/>
+    <text x="870" y="329" class="t">Execution adapter</text>
+    <text x="870" y="348" class="s">accepts only RMS-approved requests</text>
+    <rect x="855" y="395" width="290" height="58" rx="8" fill="#fff" stroke="#86efac"/>
+    <text x="870" y="419" class="t">Order state machine</text>
+    <text x="870" y="438" class="s">timeout ⇒ SUBMITTED_UNKNOWN ⇒ reconcile</text>
+    <path class="a" d="M1000,305 V275"/>
+    <path class="a" d="M990,215 V185"/>
+    <path class="a" d="M1010,185 V213"/>
+    <path class="a" d="M1000,363 V393"/>
+  </g>
+
+  <!-- RMS <-> execution -->
+  <path d="M775,334 H853" stroke="#c2410c" stroke-width="2" fill="none" marker-end="url(#arrR)"/>
+  <text x="784" y="318" class="lbl" fill="#9a3412">approved</text>
+  <text x="784" y="330" class="lbl" fill="#9a3412">&amp; journaled</text>
+  <path class="a" d="M855,424 H777"/>
+  <text x="784" y="416" class="lbl">OrderEvent</text>
+
+  <!-- audit band -->
+  <g>
+    <rect x="55" y="527" width="300" height="62" rx="8" fill="#fff" stroke="#c4b5fd"/>
+    <text x="70" y="552" class="t">Audit journal</text>
+    <text x="70" y="572" class="s">append-only · SHA-256 hash chain · write first</text>
+    <rect x="450" y="527" width="300" height="62" rx="8" fill="#fff" stroke="#c4b5fd"/>
+    <text x="465" y="552" class="t">Reconciliation</text>
+    <text x="465" y="572" class="s">internal vs broker · MATCH / MISMATCH</text>
+    <rect x="845" y="527" width="300" height="62" rx="8" fill="#fff" stroke="#c4b5fd"/>
+    <text x="860" y="552" class="t">Risk dashboard</text>
+    <text x="860" y="572" class="s">read-only · P&amp;L · Greeks · VaR · stress grid</text>
+    <path class="a" d="M355,558 H448"/>
+    <text x="368" y="550" class="lbl">replay</text>
+  </g>
+  <path class="ad" d="M180,453 V525"/>
+  <text x="188" y="482" class="lbl">ticks · intents</text>
+  <path class="ad" d="M430,453 V478 H260 V525"/>
+  <text x="268" y="472" class="lbl">every decision</text>
+  <path d="M600,527 V455" stroke="#c2410c" stroke-width="1.6" fill="none" marker-end="url(#arrR)"/>
+  <text x="608" y="490" class="lbl" fill="#9a3412">MISMATCH ⇒ halt</text>
+  <path class="ad" d="M995,453 V525"/>
+  <text x="1003" y="490" class="lbl">positions (no order path)</text>
+</svg>

@@ -1,0 +1,33 @@
+LIVE RISK SURVEILLANCE (read-only, no order capability)   2026-03-02 11:45:00 IST   refresh #42
+Market: OPEN   NIFTY spot: 24512.35 [FRESH]   ATM: 24500   IV (assumed): 13.50%   r: 6.50%
+Positions: OK http=200 18 ms data age 0 s   Balance: OK http=200 18 ms data age 0 s
+Live prices: CONNECTED 6/6 open positions priced, disconnects 0
+
+| Symbol                 |   Strike | Type | Expiry     |  Net Qty |      Entry |       LTP |    Model | P&L (Unreal) |     Delta |     Gamma |  Theta/day |       Vega |
+| IRONFLY 24500 CE       | 24500.00 | CE   | 2026-03-10 |     -130 |     241.90 |    217.95 |   217.95 |     +3113.50 |    -70.64 |   -0.1064 |   +1834.20 |   -1889.13 |
+| IRONFLY 24500 PE       | 24500.00 | PE   | 2026-03-10 |     -130 |     185.75 |    170.40 |   170.40 |     +1995.50 |    +59.37 |   -0.1062 |   +1270.69 |   -1889.17 |
+| IRONFLY 24800 CE       | 24800.00 | CE   | 2026-03-10 |      130 |     101.10 |     88.70 |    88.70 |     -1612.00 |    +39.05 |   +0.0963 |   -1470.98 |   +1657.18 |
+| IRONFLY 24200 PE       | 24200.00 | PE   | 2026-03-10 |      130 |      89.05 |     79.50 |    79.50 |     -1241.50 |    -32.50 |   +0.0783 |   -1191.58 |   +1513.74 |
+| STRANGLE 24900 CE      | 24900.00 | CE   | 2026-03-10 |      -65 |      72.70 |     61.60 |    61.60 |      +721.50 |    -14.93 |   -0.0423 |    +627.61 |    -722.69 |
+| STRANGLE 24100 PE      | 24100.00 | PE   | 2026-03-10 |      -65 |      57.15 |     60.80 |    60.80 |      -237.25 |    +12.95 |   -0.0335 |    +545.60 |    -665.19 |
+  Closed today (net qty 0, no margin): 1 position(s), realized P&L Rs +926.25
+  Greeks are per position (net qty x per unit). Entry = sell avg (short) or buy avg (long). LTP = last traded price from the feed (or entry + broker unrealized/qty); Model = Black-Scholes at the assumed IV; ~ = P&L estimated at the model price.
+
+Total P&L: Rs +3666.00   Realized: Rs +926.25 (fills)   Unrealized: Rs +2739.75
+
+Portfolio Greeks
+  Net Delta: -6.70   Net Gamma: -0.1139   Net Theta: Rs +1615.53/day   Net Vega: Rs -1995.27 per 1% IV
+
+RMS & Capital Surveillance
+  Margin for open positions (est.): Rs 477990.83   SPAN: Rs 286794.49   Exposure: Rs 191196.33   of available: 31.87% [NORMAL]
+  Broker RMS as reported - Available: Rs 1500000.00   Utilized: Rs 477991.00   Collateral: -
+   SPAN (model est.): Rs 286794.00  Exposure (model est.): Rs 191196.00
+  1-Day VaR 95%: Rs 2296.60   1-Day VaR 99%: Rs 3247.36   Stress worst-case loss: Rs 18022.08
+
+Stress P&L (Rs; full revaluation, same expiry time)
+  IV \ Spot            -2%          -1%          +0%          +1%          +2%
+  -20% IV           -7178        +2904        +5279         -856       -12931
+  +0% IV            -9948        -1805           +0        -4882       -15094
+  +20% IV          -13381        -6587        -5146        -9227       -18022
+
+q or Ctrl+C to quit. Model figures for surveillance only. The margin is an estimate (SPAN-style scan + exposure), not the exchange's SPAN. Exchange holidays are not known.

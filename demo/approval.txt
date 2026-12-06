@@ -1,0 +1,7 @@
+# Two-person approval record for risk_config.cfg (synthetic identities).
+config_version = DEMO-RISK-1
+checksum = 64c9ed754d6b4650b9610687a2e520240e9329c255689bebbcaac5c7edb95aaa
+change_record_id = CR-DEMO-0001
+author = demo-author
+approver = demo-approver
+approved_at_ns = 1772416800000000000

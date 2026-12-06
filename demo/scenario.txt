@@ -1,0 +1,65 @@
+# ======================================================================
+# nifty-risk-platform offline demo (synthetic data only)
+# 101 = NIFTY 24500 CE, 102 = NIFTY 24500 PE, lot size 65, operator 7.
+# ======================================================================
+#
+# --- Act 1: start-up safeguard ----------------------------------------
+# start loads the approved risk config and runs the self-tests.
+start
+# Nothing can trade before warm-up, reconciliation and a human enable.
+intent 101 5 SELL 65 LIMIT 120.5
+# Market data arrives (recorded feed driven by the script).
+tick 101 BEST_BID 120.45 650
+tick 101 BEST_ASK 120.55 650
+tick 101 TRADE 120.5 65
+tick 102 BEST_BID 134.95 650
+tick 102 BEST_ASK 135.05 650
+tick 102 TRADE 135 65
+heartbeat
+# Warm-up done -> RECONCILING. Enabling before a reconciliation MATCH fails closed.
+enable 7 PAPER
+recover 7
+reconcile
+enable 7 PAPER
+#
+# --- Act 2: an approved order, filled by the PAPER sandbox ------------
+# Script the synthetic venue: the next order (client ID 90000) fills.
+venue 90000 FILL 65 120.5
+intent 101 5 SELL 65 LIMIT 120.5
+advance 1
+heartbeat
+#
+# --- Act 3: pre-trade risk rejections ---------------------------------
+# Price band: 135 is more than 250 bps away from the last price 120.5.
+intent 101 5 SELL 65 LIMIT 135
+# Order size: 700 is above max_order_quantity 650 and not a whole lot.
+intent 102 5 SELL 700 LIMIT 135
+# Stale data: 2 s without a tick is older than max_market_data_age_ms 1500.
+advance 2000
+intent 102 5 SELL 65 LIMIT 135
+# Fresh quotes again.
+tick 101 BEST_BID 120.45 650
+tick 101 BEST_ASK 120.55 650
+tick 101 TRADE 120.5 65
+tick 102 BEST_BID 134.95 650
+tick 102 BEST_ASK 135.05 650
+tick 102 TRADE 135 65
+heartbeat
+#
+# --- Act 4: a working order, then the kill switch ---------------------
+# The venue acknowledges the next order but does not fill it.
+venue 90001 ACK
+intent 102 5 SELL 65 LIMIT 135
+advance 1
+heartbeat
+# Emergency halt: latch SET, trading HALTED, working orders cancelled.
+halt 7 kill switch drill
+advance 1
+heartbeat
+# Every new intent is now rejected by RMS, and enable is refused.
+intent 101 5 SELL 65 LIMIT 120.5
+enable 7 PAPER
+status
+# End of day: hard stop to DISABLED.
+stop 7
+quit

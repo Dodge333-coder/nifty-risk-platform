@@ -76,6 +76,13 @@ target_link_libraries(live_strategy_drill PRIVATE live_transport)
 add_executable(live_risk_dashboard tools/live_risk_dashboard.cpp src/xts_gateway.cpp src/xts_gateway_pipe.cpp)
 target_link_libraries(live_risk_dashboard PRIVATE live_transport advapi32)
 
+# Offline rendering of the same dashboard for a synthetic NIFTY option book
+# (docs/images/risk-dashboard.png at the repository root). No transport, no
+# credential, no file or network input: it writes one HTML page and prints the
+# console frame. Same rule: the harness library only.
+add_executable(demo_risk_dashboard tools/demo_risk_dashboard.cpp)
+target_link_libraries(demo_risk_dashboard PRIVATE live_transport)
+
 # Read-only XTS market-data feed session (LIVE-TR-008). Same rule: the
 # harness library only. Running it is the TPLAT-088 run gate.
 add_executable(live_xts_md_feed tools/live_xts_md_feed.cpp)

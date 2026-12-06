@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hygiene:
+    name: Secret scan & repo hygiene
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Secret scan (whole repository)
+        run: python -I core/scripts/scan_secrets.py --check --root .
+      - name: Dependency-direction rule self-test
+        run: python -I core/scripts/check_dependency_direction.py --self-test
+
+  build-test:
+    name: Build & test (MSVC, C++20)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      CMAKE_BUILD_PARALLEL_LEVEL: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - uses: seanmiddleditch/gha-setup-ninja@v5
+
+      - name: Configure core (with dependency graph)
+        working-directory: core
+        run: cmake --preset windows-msvc-debug "--graphviz=build/graphviz/deps.dot"
+      - name: Check dependency direction
+        working-directory: core
+        run: python -I scripts/check_dependency_direction.py --dot build/graphviz/deps.dot
+      - name: Build core
+        working-directory: core
+        run: cmake --build --preset windows-msvc-debug
+      - name: Test core
+        working-directory: core
+        run: ctest --preset windows-msvc-debug
+
+      - name: Configure live-transport
+        working-directory: live-transport
+        run: cmake --preset windows-msvc-debug
+      - name: Build live-transport
+        working-directory: live-transport
+        run: cmake --build --preset windows-msvc-debug
+      - name: Test live-transport
+        working-directory: live-transport
+        run: ctest --preset windows-msvc-debug

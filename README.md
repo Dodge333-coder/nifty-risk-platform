@@ -1,4 +1,21 @@
-# Risk-First Algorithmic Trading Platform (C++20)
+<h1 align="center">Risk-First Algorithmic Trading Platform</h1>
+
+<p align="center">
+  <b>A C++20 options-trading system where the strategy physically cannot send an order the risk engine didn't approve.</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Dodge333-coder/nifty-risk-platform/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Dodge333-coder/nifty-risk-platform/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="C++20" src="https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white">
+  <img alt="Tests" src="https://img.shields.io/badge/test%20suites-64%20passing-2ea44f">
+  <img alt="Dependencies" src="https://img.shields.io/badge/third--party%20deps-0-blue">
+  <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20%7C%20MSVC-lightgrey">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-yellow"></a>
+</p>
+
+<p align="center">
+  <img src="docs/images/architecture.svg" alt="Architecture: data plane, independent RMS, execution, audit and reconciliation" width="100%">
+</p>
 
 An end-to-end, risk-first trading system for NSE index options (NIFTY), designed
 and built from scratch in modern C++. It covers the full path from market data to
@@ -11,6 +28,55 @@ The project was built over two months and moved step by step from architecture
 documents, through offline simulation and replay, to a live-transport layer that
 talks to real broker APIs (Dhan market data, Symphony XTS order routing). Every
 step went through written design (ADRs), test-first implementation and review gates.
+
+### Why it's interesting
+
+- **The strategy can't bypass risk.** Its build target cannot link an execution
+  adapter, and only the RMS can construct an `ExecutionRequest`, after the
+  approval is journaled. This is enforced by the build graph and by CI, not by
+  convention.
+- **"Unknown" is a first-class order state.** A timeout after send is never treated
+  as "not sent". The order goes to `SUBMITTED_UNKNOWN` and nothing is retried until
+  reconciliation resolves it.
+- **The kill switch cannot fail.** The latch and the halt happen before any I/O,
+  so even a dead audit disk can't stop a halt.
+- **The docs are tested.** State tables, rejection codes and runbooks in `docs/`
+  are parsed by the unit tests, so the documentation can't drift from the code.
+- **Zero third-party dependencies.** Standard library and Windows SDK only;
+  SHA-256 and inflate are written in-repo. About 69k lines of source and 65k
+  lines of tests.
+
+### See it run
+
+**One-command offline demo** ([`demo/`](demo/README.md)): a scripted session on synthetic data through the
+real composition root, covering the start-up safeguard, an approved fill, risk rejections, the kill switch,
+a restart, and a tampered journal being refused.
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File demoun_demo.ps1
+```
+
+```text
+> enable 7 PAPER
+error FAIL_CLOSED state=HALTED latch=CLEAR        <- no trading before reconciliation MATCH
+> reconcile
+> enable 7 PAPER
+ok state=PAPER latch=CLEAR                        <- human enable into PAPER
+...
+intent id=2  status=REJECTED primary=RMS_PRICE_BAND     <- limit 135 vs last 120.5
+intent id=3  status=REJECTED primary=RMS_ORDER_SIZE     <- 700 > 650
+intent id=4  status=REJECTED primary=RMS_MARKET_STALE   <- 2 s without a tick
+> halt 7 kill switch drill
+ok state=HALTED latch=SET
+engine_cancels_sent 1                             <- the working order was cancelled
+```
+
+**Read-only risk dashboard** (synthetic book, rendered by the real dashboard code): P&L by leg, per-leg
+implied vol, Greeks, VaR, margin and a full-revaluation stress grid. It has no order path at all.
+
+<p align="center">
+  <img src="docs/images/risk-dashboard.png" alt="Risk surveillance dashboard on a synthetic NIFTY iron fly + strangle book" width="100%">
+</p>
 
 > **Disclaimer.** This repository is published for engineering and educational
 > purposes. It is not investment advice, not a trading recommendation, and not a
@@ -311,7 +377,7 @@ it. It shows:
 - **C++20, no third-party runtime dependencies.** The project uses only the
   standard library and Windows SDK (WinHTTP, WebSocket); SHA-256 and raw inflate
   are implemented in-repo.
-- **Test-first, offline by default.** 63 test suites (46 core + 17 live-transport, all passing) drive every component
+- **Test-first, offline by default.** 64 test suites (47 core + 17 live-transport, all passing) drive every component
   through deterministic fakes. No test touches the network.
 - **Docs that are tested.** State tables, rejection codes and runbook steps in
   `docs/` are parsed by the tests, which fail if the code and the doc disagree.
@@ -347,7 +413,7 @@ it. It shows:
 │   │   ├── observability/        # metrics, health
 │   │   └── runner/  sandbox/     # platform runner, operator console, synthetic XTS venue
 │   ├── src/                      # one CMake target per component
-│   ├── tests/                    # 46 test suites
+│   ├── tests/                    # 47 test suites (incl. the demo scenario)
 │   ├── docs/
 │   │   ├── adr/                  # architecture decision records 0001-0005
 │   │   ├── architecture/         # system context, boundaries, state machines, broker adapters
@@ -360,6 +426,9 @@ it. It shows:
 │   ├── tools/                    # live_* executables (thin wiring over the libraries)
 │   ├── tests/                    # 17 test suites (offline)
 │   └── scripts/verify_transport.ps1
+├── demo/                         # one-command offline demo (synthetic data)
+├── docs/images/                  # architecture diagram, dashboard screenshot
+├── .github/workflows/ci.yml      # build + test + secret scan on every push
 ├── scripts/build_all.ps1         # build + test both projects
 ├── requirements.md
 └── LICENSE

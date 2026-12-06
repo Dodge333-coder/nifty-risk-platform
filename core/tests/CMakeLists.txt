@@ -671,3 +671,24 @@ target_link_libraries(platform_runner_test
 add_test(NAME platform_runner_test
     COMMAND platform_runner_test "${PROJECT_SOURCE_DIR}"
 )
+
+# demo_scenario_test: the repository's one-command offline demo (the demo
+# directory at the repository root) run through trading_platform_runner: the
+# scenario (start-up safeguard, a PAPER fill, price-band, order-size, and
+# stale-data rejections, the kill switch cancelling a working order) and a
+# restart on the same journal, whose hash chain FileJournal verifies on open.
+# Checks the exit status and the key transcript lines
+# (tests/demo_scenario_check.cmake). Synthetic data only; the journal goes
+# under the build tree. The demo directory is not part of the core: its path
+# comes from the preset (TPLAT_DEMO_DIR, like the harness's
+# TPLAT_CORE_EXPORT), and the test is registered only when it is present.
+set(TPLAT_DEMO_DIR "" CACHE PATH "Repository demo directory (optional); set by the preset")
+if(NOT TPLAT_DEMO_DIR STREQUAL "" AND EXISTS "${TPLAT_DEMO_DIR}/scenario.txt")
+    add_test(NAME demo_scenario_test
+        COMMAND "${CMAKE_COMMAND}"
+            "-DRUNNER=$<TARGET_FILE:trading_platform_runner>"
+            "-DDEMO_DIR=${TPLAT_DEMO_DIR}"
+            "-DWORK_DIR=${CMAKE_CURRENT_BINARY_DIR}/demo_scenario_test"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/demo_scenario_check.cmake"
+    )
+endif()

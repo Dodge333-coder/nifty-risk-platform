@@ -1,0 +1,21 @@
+# ======================================================================
+# Restart on the same journal file (run after scenario.txt).
+# The runner only got this far because FileJournal::open re-read every
+# record of the journal and verified its SHA-256 hash chain; a journal
+# that does not verify is never opened (exit status 2).
+# ======================================================================
+start
+# A fresh process starts from scratch: no order before warm-up,
+# reconciliation and a human enable.
+intent 101 5 SELL 65 LIMIT 120.5
+tick 101 BEST_BID 120.45 650
+tick 101 BEST_ASK 120.55 650
+tick 101 TRADE 120.5 65
+tick 102 BEST_BID 134.95 650
+tick 102 BEST_ASK 135.05 650
+tick 102 TRADE 135 65
+heartbeat
+intent 101 5 SELL 65 LIMIT 120.5
+reconcile
+enable 7 PAPER
+quit
